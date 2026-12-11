@@ -16,11 +16,28 @@ settings and application data. The installer does not alter the manual
 This public beta candidate is unsigned. Windows 11 x64 is the supported beta target. Installing the
 workspace does not establish provider connectivity or install local models.
 
+Reopening an installed MSI opens maintenance, not the coding workspace. Use
+Start > Infinity for everyday work. The corrected installer uses the ReinstallMode
+and Reinstall control events for UI repair (rather than setting properties after
+feature costing), and force-restores program files without overwriting persistent
+settings. Its completion screen can open Infinity after installation or repair;
+removal explicitly confirms that the application was removed.
+
+For an installer-only correction, `scripts/rebuild_msi.py` can reuse an explicitly
+SHA-256-pinned, previously verified published MSI. It verifies every application
+manifest member and the complete inventory, rejects changed/unlisted files, and
+requires public default settings and the pinned WiX UI extension. It does not
+authorize application changes or replace the full application verification gate.
+Use `D:\tmp\Infinity\build\InstallerRelease` for the disposable installer build,
+with TEMP/TMP set to its parent. Keep the final approved MSI under the canonical
+project's releases directory. Run `scripts/test_rebuild_msi.py`, cabinet inspection,
+and actual Sandbox UI installation/repair/removal before distributing it.
+
 ## Build and verification
 
 First obtain a passing immutable application report with `scripts/verify_release.py`.
 Set `TEMP`, `TMP`, and `PYTHONDONTWRITEBYTECODE=1` for the task to an owned folder
-under `C:\tmp`. Build with `scripts/build_msi.py` using these arguments:
+under `D:\tmp`. Build with `scripts/build_msi.py` using these arguments:
 
 ```text
 --report <passing-report.json>

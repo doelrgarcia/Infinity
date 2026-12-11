@@ -1,5 +1,5 @@
 {
-  "canonicalRevision": "f5fe055ae0a0c47e21fe9743a107a0a615bcb668",
+  "canonicalRevision": "b333e3e3d323e46967d22979d0714d0078137ca9",
   "files": [
     {
       "path": ".github/ISSUE_TEMPLATE/bug_report.md",
@@ -11,7 +11,7 @@
     },
     {
       "path": ".github/workflows/verify.yml",
-      "sha256": "2d5d3dfca1e7bf60544433e60ae71903f85d7c8db3655138c7696b631c15038d"
+      "sha256": "7aab28d5dba8b6ca123aef6af94ae4dbabd769b758fda1eb85992d7f059dddce"
     },
     {
       "path": ".gitignore",
@@ -19,7 +19,7 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "eaa97d3e5fe00fb10a0b521bbbfa5576c58845d0109ef63614903aef2880e0a0"
+      "sha256": "1ca7dbc571e9cfe9e56658617da92df909976b6313181857dd0be72ba4c780b3"
     },
     {
       "path": "CONTRIBUTING.md",
@@ -739,15 +739,15 @@
     },
     {
       "path": "installer/Infinity.wxs",
-      "sha256": "7ca46934509d7a8206bbd4f73ec692103fb0c5fd74940d889189971c1710ebae"
+      "sha256": "2f1a0e6fced8440f815d5655c131b0276956c077cf0eb52763d2b81bffbd791e"
     },
     {
       "path": "installer/InstallerUI.wxs",
-      "sha256": "5994f7a3fa77b82585566586c0e52384f4b234948b654f3e6b77ba1552abe7c0"
+      "sha256": "21b514541310ca7c0d63c2909fbe2930645caa9eb326202ebe7acf68ebf6120c"
     },
     {
       "path": "installer/README.md",
-      "sha256": "1f709186ca278cbd1e524c56d75623bf007469facb7b33694c026e7e689265e9"
+      "sha256": "443cb9868db6fc1f843510c60de263f666d60918d5fc5d34535da4a0031e7989"
     },
     {
       "path": "installer/Verifier/Infinity.Verify.csproj",
@@ -811,7 +811,7 @@
     },
     {
       "path": "scripts/build_msi.py",
-      "sha256": "482dba0a741eaf0860f58100dc29cd29a66ff68ad08b2de36b7a39beb60be3b5"
+      "sha256": "11f3cd4117dfe6f8e484102c9038e6b29d135877b1b40b3622ae2ae7c5c6b6f1"
     },
     {
       "path": "scripts/cleanup_ci.py",
@@ -823,15 +823,27 @@
     },
     {
       "path": "scripts/prepare_public_source.py",
-      "sha256": "9fce21e08b5d9043fe1988e81ba5be7d248d07c7de636a9da1f5419c0d6acdfd"
+      "sha256": "a165075c614493c4274a803b8285efcdf3dc65d0c87f8faffa30349605dfbc03"
+    },
+    {
+      "path": "scripts/rebuild_msi.py",
+      "sha256": "3e1b68505671e2f2ce6b9c1fa748fbb3560fb303d3f3dea87aa657f5919f377e"
     },
     {
       "path": "scripts/reverify_release.py",
       "sha256": "f5d04987bac7c561a8cb863ee536d2ff13112f7133be0b5851c0a1f0304a18e4"
     },
     {
+      "path": "scripts/sandbox/Inspect-Installer.ps1",
+      "sha256": "6ed2a77ab84d3df61034e0ab9a72e605cb057eaf2fa9d25edda9e276cfbdd62c"
+    },
+    {
+      "path": "scripts/sandbox/Run-InstallerLifecycle.ps1",
+      "sha256": "32b749ea2335b28be66f693125c85bb2eb3007c7d79c1e4a18c47547e457bc36"
+    },
+    {
       "path": "scripts/test_build_msi.py",
-      "sha256": "7cd4986406515a04d194acceb52b50daadf894356cbf42854f464369e0b61652"
+      "sha256": "cb9e54c5b54441df067501556b952b13e082ff5f808a69271e908164379ac2d7"
     },
     {
       "path": "scripts/test_cleanup_ci.py",
@@ -844,6 +856,10 @@
     {
       "path": "scripts/test_install_local_release.ps1",
       "sha256": "15e865fbed231734d173ccad3989c4da96ff4f5e8e9a036bdce64db2bc381e3d"
+    },
+    {
+      "path": "scripts/test_rebuild_msi.py",
+      "sha256": "8e4d51aacea86f549ec318b0972de6ddf3521e0c10159873bf873dc8603aa0cb"
     },
     {
       "path": "scripts/test_verify_release.py",

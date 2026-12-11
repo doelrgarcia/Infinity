@@ -101,7 +101,8 @@ def author_files(payload, output):
         parent, folder = directory(relative.parent)
         identifier = "c" + hashlib.sha256(relative.as_posix().encode()).hexdigest()[:28]
         component = ET.SubElement(parent, "Component", Id=identifier, Guid="{" + str(uuid.uuid5(NAMESPACE, relative.as_posix().lower())) + "}")
-        ET.SubElement(component, "File", Id="f" + identifier[1:], Source=str(path))
+        file_id = "InfinityDesktopExecutable" if relative.as_posix().lower() == "localai.desktop.exe" else "f" + identifier[1:]
+        ET.SubElement(component, "File", Id=file_id, Source=str(path))
         ET.SubElement(component, "RegistryValue", Root="HKCU", Key=r"Software\Infinity\Installer\Files", Name=identifier, Value="1", Type="integer", KeyPath="yes")
         if folder not in cleaned and folder != "INSTALLFOLDER":
             ET.SubElement(component, "RemoveFolder", Id="r" + identifier[1:], On="uninstall")

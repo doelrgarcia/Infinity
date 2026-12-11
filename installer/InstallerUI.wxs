@@ -6,7 +6,6 @@
       <TextStyle Id="WixUI_Font_Title" FaceName="Segoe UI" Size="10" Bold="yes" />
       <Property Id="DefaultUIFont" Value="WixUI_Font_Normal" />
       <DialogRef Id="ProgressDlg" />
-      <DialogRef Id="ExitDialog" />
       <DialogRef Id="ErrorDlg" />
       <DialogRef Id="FatalError" />
       <DialogRef Id="UserExit" />
@@ -21,20 +20,31 @@
       </Dialog>
       <Dialog Id="InfinityMaintenance" Width="390" Height="230" Title="Infinity Setup">
         <Control Id="Title" Type="Text" X="20" Y="18" Width="350" Height="24" Text="{\WixUI_Font_Bigger}Maintain Infinity" />
-        <Control Id="Description" Type="Text" X="20" Y="58" Width="350" Height="80" Text="Repair missing application files, or remove Infinity.&#13;&#10;&#13;&#10;Your appsettings.json, conversations, connected projects, models and provider sign-ins are retained." />
+        <Control Id="Description" Type="Text" X="20" Y="58" Width="350" Height="110" Text="Infinity is already installed. This is the installer, not the Infinity app.&#13;&#10;&#13;&#10;To use Infinity, close this window and open Start &gt; Infinity. Repair reinstalls application files; Remove uninstalls the application.&#13;&#10;&#13;&#10;Your settings, conversations, projects, models and provider sign-ins are retained." />
         <Control Id="Cancel" Type="PushButton" X="150" Y="185" Width="65" Height="20" Cancel="yes" Text="Cancel"><Publish Event="EndDialog" Value="Exit" /></Control>
         <Control Id="Repair" Type="PushButton" X="225" Y="185" Width="65" Height="20" Default="yes" Text="Repair">
-          <Publish Property="REINSTALL" Value="ALL" Order="1" /><Publish Property="REINSTALLMODE" Value="omus" Order="2" />
+          <Publish Event="ReinstallMode" Value="amus" Order="1" /><Publish Event="Reinstall" Value="ALL" Order="2" />
           <Publish Property="WixUI_InstallMode" Value="Repair" Order="3" /><Publish Event="EndDialog" Value="Return" Order="4" />
         </Control>
         <Control Id="Remove" Type="PushButton" X="300" Y="185" Width="65" Height="20" Text="Remove">
-          <Publish Property="REMOVE" Value="ALL" Order="1" /><Publish Property="WixUI_InstallMode" Value="Remove" Order="2" /><Publish Event="EndDialog" Value="Return" Order="3" />
+          <Publish Event="Remove" Value="ALL" Order="1" /><Publish Property="WixUI_InstallMode" Value="Remove" Order="2" /><Publish Event="EndDialog" Value="Return" Order="3" />
         </Control>
       </Dialog>
-      <Publish Dialog="ExitDialog" Control="Finish" Event="EndDialog" Value="Return" Order="999" />
+      <Dialog Id="InfinityComplete" Width="390" Height="250" Title="Infinity Setup">
+        <Control Id="InstalledTitle" Type="Text" X="20" Y="18" Width="350" Height="32" Text="{\WixUI_Font_Bigger}Infinity is ready" HideCondition="(REMOVE = &quot;ALL&quot; OR WixUI_InstallMode = &quot;Remove&quot;)" />
+        <Control Id="RemovedTitle" Type="Text" X="20" Y="18" Width="350" Height="32" Text="{\WixUI_Font_Bigger}Infinity was removed" Hidden="yes" ShowCondition="(REMOVE = &quot;ALL&quot; OR WixUI_InstallMode = &quot;Remove&quot;)" />
+        <Control Id="InstalledText" Type="Text" X="20" Y="65" Width="350" Height="110" Text="Installation or repair finished successfully.&#13;&#10;&#13;&#10;Click Open Infinity to start the app and choose your AI tools and models. You can also open it later from Start &gt; Infinity.&#13;&#10;&#13;&#10;The downloaded MSI opens setup again; use the Infinity Start shortcut for everyday work." HideCondition="(REMOVE = &quot;ALL&quot; OR WixUI_InstallMode = &quot;Remove&quot;)" />
+        <Control Id="RemovedText" Type="Text" X="20" Y="65" Width="350" Height="110" Text="The Infinity application and its Start shortcuts have been removed.&#13;&#10;&#13;&#10;Your settings, conversations, connected projects, models and provider sign-ins were kept. Run this installer again if you want to reinstall Infinity." Hidden="yes" ShowCondition="(REMOVE = &quot;ALL&quot; OR WixUI_InstallMode = &quot;Remove&quot;)" />
+        <Control Id="OpenInfinity" Type="PushButton" X="190" Y="214" Width="95" Height="20" Default="yes" Text="Open Infinity" HideCondition="(REMOVE = &quot;ALL&quot; OR WixUI_InstallMode = &quot;Remove&quot;)">
+          <Publish Event="DoAction" Value="LaunchInstalledInfinity" Order="1" Condition="NOT ((REMOVE = &quot;ALL&quot; OR WixUI_InstallMode = &quot;Remove&quot;))" />
+          <Publish Event="EndDialog" Value="Return" Order="2" />
+        </Control>
+        <Control Id="Close" Type="PushButton" X="300" Y="214" Width="65" Height="20" Cancel="yes" Text="Close"><Publish Event="EndDialog" Value="Return" /></Control>
+      </Dialog>
       <InstallUISequence>
         <Show Dialog="InfinityWelcome" Before="ProgressDlg" Condition="NOT Installed" />
         <Show Dialog="InfinityMaintenance" Before="ProgressDlg" Condition="Installed AND NOT REMOVE" />
+        <Show Dialog="InfinityComplete" OnExit="success" />
       </InstallUISequence>
     </UI>
     <UIRef Id="WixUI_Common" />

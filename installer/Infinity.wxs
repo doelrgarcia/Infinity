@@ -7,6 +7,7 @@
     <Launch Condition="Installed OR VersionNT64" Message="Infinity requires 64-bit Windows 10 or Windows 11." />
     <Property Id="ARPPRODUCTICON" Value="InfinityIcon" />
     <Property Id="ARPNOMODIFY" Value="1" />
+    <CustomAction Id="LaunchInstalledInfinity" FileRef="InfinityDesktopExecutable" ExeCommand="" Return="asyncNoWait" Impersonate="yes" />
     <Property Id="INFINITY_SOURCE_REVISION" Value="$(var.SourceRevision)" />
     <Property Id="EXISTING_CONFIGURATION">
       <DirectorySearch Id="ExistingSettingsDirectory" Path="[LocalAppDataFolder]Programs\Infinity\app">

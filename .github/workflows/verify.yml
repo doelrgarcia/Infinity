@@ -38,6 +38,8 @@ jobs:
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           python scripts/test_build_msi.py
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python scripts/test_rebuild_msi.py
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
           python scripts/test_cleanup_ci.py
           exit $LASTEXITCODE
       - name: Build clean public configuration

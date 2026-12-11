@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.26.1211-beta.1 — installer maintenance correction
+
+- Repair uses Windows Installer's feature reinstallation events; the earlier UI could complete without restoring any files.
+- Force replacement of missing or damaged application files while retaining existing settings and user data.
+- Explain that reopening the MSI opens maintenance, not the application, and provide Open Infinity after installation or repair.
+- Confirm application removal explicitly instead of showing an ambiguous setup-completed screen.
+- Preserve the previously verified application payload byte for byte. Installer signing remains a separate publisher prerequisite.
+
 ## 1.26.1113-beta.2 — hosted CI cleanup correction
 
 - Handle read-only Git fixture files during bounded CI cleanup, without following junction targets or changing read-only hardlinks outside the owned directory.

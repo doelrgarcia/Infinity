@@ -50,8 +50,16 @@ class PackageGuards(unittest.TestCase):
         components=a.findall(f".//{{{NS}}}Component")
         self.assertEqual(len(components),3)
         self.assertTrue(all(c.find(f"{{{NS}}}RegistryValue").get("Root")=="HKCU" for c in components))
+        self.assertEqual(len(a.findall(f".//{{{NS}}}File[@Id='InfinityDesktopExecutable']")),1)
         before=[c.get("Guid") for c in components];author_files(self.app,out)
         self.assertEqual(before,[c.get("Guid") for c in ET.parse(out).findall(f".//{{{NS}}}Component")])
+
+    def test_ui_repair_recosts_features_instead_of_only_changing_properties(self):
+        ui=ET.parse(Path(__file__).resolve().parents[1]/"installer/InstallerUI.wxs")
+        repair=ui.find(f".//{{{NS}}}Dialog[@Id='InfinityMaintenance']/{{{NS}}}Control[@Id='Repair']")
+        actions=sorted(repair.findall(f"{{{NS}}}Publish"),key=lambda p:int(p.get("Order")))
+        self.assertEqual([(p.get("Event"),p.get("Value")) for p in actions[:2]],[("ReinstallMode","amus"),("Reinstall","ALL")])
+        self.assertEqual(actions[-1].get("Event"),"EndDialog")
 
     def test_default_configuration_has_no_host_paths_or_credentials(self):
         path=Path(__file__).resolve().parents[1]/"installer/default-settings.json"
